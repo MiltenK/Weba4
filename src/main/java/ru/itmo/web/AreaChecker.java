@@ -14,4 +14,3 @@ public final class AreaChecker {
             || (x >= 0 && x <= r && y <= 0 && y >= -r);
     }
 }
-//
