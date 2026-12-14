@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Проверка точек</title>
+        <link rel="stylesheet" th:href="@{/css/style0.css}">
+        <link rel="stylesheet" th:href="@{/css/components.css}">
+        <link rel="stylesheet" th:href="@{/css/lab.css}">
+    </head>
+    <body>
+        <header class="site-header">
+            <h1>Проверка попадания точки</h1>
+            <p>Куприянов Дмитрий Алексеевич · P3218 · Вариант 5252</p>
+            <a th:href="@{/}">Статистика</a>
+        </header>
+        <main class="lab">
+            <section class="panel">
+                <h2>Координаты</h2>
+                <form id="pointForm" method="get" th:action="@{/check}">
+                    <input type="hidden" name="source" value="form">
+                    <input type="hidden" name="x" id="xValue">
+                    <fieldset>
+                        <legend>X</legend>
+                        <div class="x-options">
+                            <button type="button" th:each="x : ${#numbers.sequence(-3,5)}" th:text="${x}" th:attr="data-x=${x}" aria-pressed="false"></button>
+                        </div>
+                    </fieldset>
+                    <label for="yInput">Y (−5; 5)</label>
+                    <input id="yInput" name="y" type="text" inputmode="decimal" maxlength="64">
+                    <label for="radiusValue">Радиус R</label>
+                    <select id="radiusValue" name="r">
+                        <option value="">Выберите R</option>
+                        <option th:each="v : ${radii}" th:value="${v}" th:text="${v}" th:selected="${v == r}"></option>
+                    </select>
+                    <p id="status" role="alert" th:text="${error}"></p>
+                    <button type="submit">Проверить</button>
+                </form>
+            </section>
+            <section class="panel">
+                <h2>График</h2>
+                <canvas id="plot" width="500" height="500" aria-label="Координатная плоскость"></canvas>
+                <form id="graphForm" method="get" th:action="@{/check}" hidden>
+                    <input name="source" value="graph">
+                    <input name="x">
+                    <input name="y">
+                    <input name="r">
+                </form>
+            </section>
+            <section class="panel history">
+                <h2>Результаты</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>X</th>
+                            <th>Y</th>
+                            <th>R</th>
+                            <th>Результат</th>
+                            <th>Время (UTC)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${results}" th:attr="data-x=${p.x},data-y=${p.y},data-r=${p.r},data-hit=${p.hit}">
+                            <td th:text="${p.x}"></td>
+                            <td th:text="${p.y}"></td>
+                            <td th:text="${p.r}"></td>
+                            <td th:text="${p.hit ? 'Попадание' : 'Промах'}"></td>
+                            <td th:text="${p.createdAt}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p th:if="${#lists.isEmpty(results)}">Нет результатов</p>
+            </section>
+        </main>
+        <script th:src="@{/js/script.js}"></script>
+    </body>
+</html>

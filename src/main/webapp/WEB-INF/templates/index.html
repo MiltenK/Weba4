@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Статистика</title>
+        <link rel="stylesheet" th:href="@{/css/style0.css}">
+        <link rel="stylesheet" th:href="@{/css/components.css}">
+        <link rel="stylesheet" th:href="@{/css/lab.css}">
+    </head>
+    <body>
+        <header class="site-header">
+            <h1>Общая статистика</h1>
+            <a th:href="@{/points}">Проверка точек</a>
+        </header>
+        <main class="lab">
+            <section class="panel history">
+                <h2>Состояние системы</h2>
+                <dl>
+                    <dt>Всего точек</dt>
+                    <dd th:text="${total}"></dd>
+                    <dt>Попадания</dt>
+                    <dd th:text="${hits}"></dd>
+                    <dt>Промахи</dt>
+                    <dd th:text="${misses}"></dd>
+                    <dt>Последняя очистка (UTC)</dt>
+                    <dd th:text="${lastCleared}"></dd>
+                </dl>
+                <button id="openClear" type="button">Очистить состояние</button>
+            </section>
+        </main>
+        <dialog id="clearDialog">
+            <h2>Подтверждение</h2>
+            <p>Удалить все точки в системе?</p>
+            <form method="post" th:action="@{/clear}">
+                <button type="button" id="cancelClear">Отмена</button>
+                <button type="submit">Удалить</button>
+            </form>
+        </dialog>
+        <script th:src="@{/js/statistics.js}"></script>
+    </body>
+</html>

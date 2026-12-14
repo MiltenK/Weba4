@@ -1,0 +1,84 @@
+.lab {
+    max-width: 1120px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.history {
+    grid-column: 1/-1;
+    overflow: auto;
+}
+
+.site-header a {
+    color: white;
+}
+
+.lab label {
+    display: block;
+    margin-top: 12px;
+}
+
+.lab input,.lab select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+.x-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.x-options button[aria-pressed=true] {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+}
+
+canvas {
+    width: 100%;
+    max-width: 500px;
+    display: block;
+    margin: auto;
+    cursor: crosshair;
+    background: white;
+}
+
+#status {
+    color: var(--danger);
+    min-height: 1.5em;
+}
+
+dialog {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    max-width: 90vw;
+}
+
+dialog::backdrop {
+    background: #0008;
+}
+
+dt {
+    color: var(--muted);
+}
+
+dd {
+    font-size: 1.4rem;
+    margin: 0 0 16px;
+}
+
+table {
+    width: 100%;
+}
+
+@media(max-width:720px) {
+    .lab {
+        grid-template-columns: 1fr;
+    }
+}
